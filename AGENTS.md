@@ -1,5 +1,8 @@
 # Working on omskills
 
+> **Public repository.** Code, commits, issues and PRs here are public: keep
+> secrets, credentials, private IPs or paths, and personal context out of them.
+
 This repository contains agent skills, prompts, docs, and helper scripts—not an
 application. This file is canonical; `CLAUDE.md` is a compatibility pointer.
 Use English for repository artifacts and the user's language in chat.

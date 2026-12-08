@@ -1,5 +1,8 @@
 # Claude Code Instructions
 
+> **Public repository.** Code, commits, issues and PRs here are public: keep
+> secrets, credentials, private IPs or paths, and personal context out of them.
+
 Canonical repository instructions live in [`AGENTS.md`](./AGENTS.md). Read and follow that file before changing this repository. This compatibility file exists for Claude-oriented tooling and does not override the canonical rules.
 
 Skills are organized under:
