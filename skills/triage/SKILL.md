@@ -67,10 +67,12 @@ directly.
      testable acceptance criteria and scope limits.
    - `ready-for-human`: same brief, plus what the person has to do.
    - `needs-info`: post the template below.
-   - `wontfix`, already implemented: link where it lives and close.
+   - `wontfix`, already implemented: link where it lives; close it if the
+     user filed it, otherwise leave it open and tell the user.
    - `wontfix`, rejected: for an item someone else filed, closing it speaks
-     for the project in public, so post your recommendation with the evidence,
-     leave it at `needs-triage`, and tell the user. Once the user decides,
+     for the project in public (and some repos back the user's courses), so
+     post your recommendation with the evidence, leave it at `needs-triage`,
+     and tell the user. Once the user decides,
      post the reason and close; a rejected enhancement also gets its
      `.out-of-scope/` entry.
 
