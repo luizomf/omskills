@@ -95,7 +95,7 @@ Tracker-backed skills read the repository's tracker and label config;
 - **[voice](./skills/voice/SKILL.md)**: speak answers aloud.
 - **[excalidraw](./skills/excalidraw/SKILL.md)**: editable Excalidraw diagrams.
 
-`teach`, `voice`, `excalidraw` and `write-a-skill` are user-invoked
+`teach`, `voice` and `excalidraw` are user-invoked
 (`disable-model-invocation: true`); the rest are discoverable.
 
 ## Maintenance

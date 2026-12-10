@@ -10,8 +10,8 @@ description:
 
 Carry a selected queue of Tickets (a **Mission**) to its agreed end. Each
 Ticket gets one owner who follows [orchestrate](../orchestrate/SKILL.md): they
-build, review and deliver. You run the queue: who owns what, what's blocked,
-what's delivered. One Ticket, or one request with several files, doesn't need
+build, review and deliver. You run the queue (who owns what, what's blocked,
+what's delivered) and write or review no code yourself. One Ticket, or one request with several files, doesn't need
 this; follow orchestrate directly.
 
 Owners are subagents or visible sessions through
