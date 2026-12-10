@@ -12,7 +12,7 @@ Specs, tickets, and issues for this repository live as GitHub issues. Use `gh` a
 
 ## Pull requests as a triage surface
 
-**PRs as a request surface: no.** Maintainer PRs are implementation records, not incoming feature requests. Change this flag only if the repository starts accepting external PRs as requests.
+**PRs as a request surface: no.** PRs here are implementation records, not incoming requests.
 
 ## Skill operations
 

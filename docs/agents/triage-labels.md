@@ -1,13 +1,13 @@
 # Triage labels
 
-| Kind     | Canonical triage role | GitHub label      | Meaning                                    |
-| -------- | --------------------- | ----------------- | ------------------------------------------ |
-| Category | `bug`                 | `bug`             | Something is broken                        |
-| Category | `enhancement`         | `enhancement`     | New feature or improvement                 |
-| State    | `needs-triage`        | `needs-triage`    | Maintainer evaluation is required          |
-| State    | `needs-info`          | `needs-info`      | Waiting for reporter or maintainer context |
-| State    | `ready-for-agent`     | `ready-for-agent` | Eligible; task authorization selects work  |
-| State    | `ready-for-human`     | `ready-for-human` | Requires human implementation or judgment  |
-| State    | `wontfix`             | `wontfix`         | Will not be actioned                       |
+| Kind     | Role              | GitHub label      | Meaning                                |
+| -------- | ----------------- | ----------------- | -------------------------------------- |
+| Category | `bug`             | `bug`             | Something is broken                    |
+| Category | `enhancement`     | `enhancement`     | New feature or improvement             |
+| State    | `needs-triage`    | `needs-triage`    | Not evaluated yet                      |
+| State    | `needs-info`      | `needs-info`      | Waiting on the reporter                |
+| State    | `ready-for-agent` | `ready-for-agent` | Complete contract; an agent can build  |
+| State    | `ready-for-human` | `ready-for-human` | Needs a person                         |
+| State    | `wontfix`         | `wontfix`         | Will not be done                       |
 
-Use exactly one category-role label and one state-role label on a triaged issue.
+A triaged issue carries one category label and one state label.

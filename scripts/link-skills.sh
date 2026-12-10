@@ -85,26 +85,6 @@ fi
 DEST="$(cd "$DEST" && pwd -P)"
 STATE="$DEST/.omskills-managed-links"
 
-# One-time migration from the state-less installer used before the July 2026
-# catalog rename. Remove only the exact obsolete links that installer created.
-if [ "$MODE" = "install" ] && [ ! -f "$STATE" ]; then
-  while IFS='|' read -r name relative; do
-    target="$DEST/$name"
-    expected="$REPO/skills/$relative"
-    if [ -L "$target" ] && [ "$(resolve_link_target "$target")" = "$expected" ]; then
-      rm "$target"
-      echo "removed legacy link $name -> $expected"
-    fi
-  done <<'LEGACY_LINKS'
-daily-paper-social-post|productivity/daily-paper-social-post
-deep-coder|engineering/deep-coder
-diagnose|engineering/diagnose
-to-issues|engineering/to-issues
-to-prd|engineering/to-prd
-zoom-out|engineering/zoom-out
-LEGACY_LINKS
-fi
-
 manifest_names="$(mktemp)"
 trap 'rm -f "$manifest_names"' EXIT
 
@@ -180,44 +160,13 @@ else
   cp "$manifest_names" "$STATE"
 fi
 
-# Codex previously used ~/.codex/skills for user skills. After a successful
-# default installation, remove only links recorded there that still point into
-# this repository. Preserve unrelated content and any path whose ownership is
-# no longer safe to infer.
-if [ "$MODE" = "install" ] && [ "$USE_DEFAULT_DEST" = true ]; then
-  legacy_dest="$HOME/.codex/skills"
-  legacy_state="$legacy_dest/.omskills-managed-links"
-  legacy_state_safe=true
-
-  if [ -f "$legacy_state" ]; then
-    while IFS= read -r name; do
-      [ -n "$name" ] || continue
-      target="$legacy_dest/$name"
-
-      if [ -L "$target" ]; then
-        existing="$(readlink "$target")"
-        if link_points_into_repo_skills "$target"; then
-          rm "$target"
-          echo "removed legacy Codex link $name -> $existing"
-        else
-          echo "warning: preserving changed legacy link: $target -> $existing" >&2
-          legacy_state_safe=false
-        fi
-      elif [ -e "$target" ]; then
-        echo "warning: preserving changed legacy path: $target" >&2
-        legacy_state_safe=false
-      fi
-    done < "$legacy_state"
-
-    if [ "$legacy_state_safe" = true ]; then
-      rm "$legacy_state"
-      echo "removed legacy managed-link state $legacy_state"
-    fi
+# The default run also serves Claude Code and Pi on hosts where they are
+# installed; each reads its own skills directory.
+if [ "$USE_DEFAULT_DEST" = true ]; then
+  if [ -d "$HOME/.claude" ]; then
+    OMSKILLS_DEST="$HOME/.claude/skills" "$0" "$@"
   fi
-fi
-
-# Claude Code reads user skills from ~/.claude/skills, not ~/.agents/skills.
-# The default run serves it too on hosts where Claude Code is installed.
-if [ "$USE_DEFAULT_DEST" = true ] && [ -d "$HOME/.claude" ]; then
-  OMSKILLS_DEST="$HOME/.claude/skills" "$0" "$@"
+  if [ -d "$HOME/.pi/agent" ]; then
+    OMSKILLS_DEST="$HOME/.pi/agent/skills" "$0" "$@"
+  fi
 fi

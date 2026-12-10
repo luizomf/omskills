@@ -6,14 +6,10 @@ DEST="$(mktemp -d)"
 FAKE_HOME="$(mktemp -d)"
 trap 'rm -rf "$DEST" "$FAKE_HOME"' EXIT
 
-mkdir -p "$FAKE_HOME/.codex/skills"
-ln -s "$REPO/skills/engineering/to-spec" "$FAKE_HOME/.codex/skills/to-spec"
-printf '%s\n' "to-spec" > "$FAKE_HOME/.codex/skills/.omskills-managed-links"
-mkdir "$FAKE_HOME/.codex/skills/unrelated"
-mkdir "$FAKE_HOME/.claude"
+mkdir -p "$FAKE_HOME/.claude" "$FAKE_HOME/.pi/agent"
 
 HOME="$FAKE_HOME" "$REPO/scripts/link-skills.sh" >/dev/null
-for default_dest in .agents/skills .claude/skills; do
+for default_dest in .agents/skills .claude/skills .pi/agent/skills; do
   [ -L "$FAKE_HOME/$default_dest/to-spec" ] || {
     echo "error: default installation did not use ~/$default_dest" >&2
     exit 1
@@ -26,31 +22,14 @@ for default_dest in .agents/skills .claude/skills; do
   esac
 done
 HOME="$FAKE_HOME" "$REPO/scripts/link-skills.sh" --check >/dev/null
-[ ! -L "$FAKE_HOME/.codex/skills/to-spec" ] || {
-  echo "error: legacy managed link was not migrated" >&2
-  exit 1
-}
-[ ! -e "$FAKE_HOME/.codex/skills/.omskills-managed-links" ] || {
-  echo "error: legacy managed-link state was not removed" >&2
-  exit 1
-}
-[ -d "$FAKE_HOME/.codex/skills/unrelated" ] || {
-  echo "error: unrelated legacy content was removed" >&2
-  exit 1
-}
 
 export OMSKILLS_DEST="$DEST"
 
-ln -s "$REPO/skills/engineering/to-prd" "$DEST/to-prd"
-ln -s "$REPO/skills/productivity/caveman" "$DEST/manual-optional"
+ln -s "$REPO/skills/caveman" "$DEST/manual-optional"
 "$REPO/scripts/link-skills.sh" >/dev/null
 "$REPO/scripts/link-skills.sh" --check >/dev/null
-[ ! -L "$DEST/to-prd" ] || {
-  echo "error: state-less legacy link was not migrated" >&2
-  exit 1
-}
 [ -L "$DEST/manual-optional" ] || {
-  echo "error: state-less manual optional link was removed" >&2
+  echo "error: manual link outside the managed state was removed" >&2
   exit 1
 }
 

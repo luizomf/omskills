@@ -28,7 +28,7 @@ class HeadMetadata(HTMLParser):
 class ReportScaffoldTests(unittest.TestCase):
     def test_mobile_uses_device_width_instead_of_scaled_desktop(self):
         root = Path(__file__).resolve().parents[1]
-        source = root / "skills/engineering/improve-codebase-architecture/HTML-REPORT.md"
+        source = root / "skills/improve-codebase-architecture/HTML-REPORT.md"
         match = re.search(r"```html\s*\n(<!doctype html>.*?)(?:\n```)",
                           source.read_text(), flags=re.IGNORECASE | re.DOTALL)
         self.assertIsNotNone(match, "The public full-document scaffold must exist")
