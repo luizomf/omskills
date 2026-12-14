@@ -1,6 +1,6 @@
 ---
 name: improve-codebase-architecture
-description: Scan a codebase for deepening opportunities, write a visual HTML report, and develop a selected candidate through a decision interview.
+description: Scan a codebase for deepening opportunities, write a visual HTML report, and develop a selected candidate through a decision interview. Use when asked to improve a codebase's architecture or find refactoring candidates.
 ---
 
 # Improve Codebase Architecture

@@ -12,8 +12,9 @@ Create or edit an Excalidraw scene and keep it editable.
 
 **Source.** Edit the target diagram when one is given. For a new diagram, start
 from the supplied base scene, or else the bundled
-[`assets/diagram-base.excalidraw`](./assets/diagram-base.excalidraw). Never
-merge the base into an existing target or overwrite the bundled base.
+[`assets/diagram-base.excalidraw`](./assets/diagram-base.excalidraw). The
+base only seeds new scenes: leave an existing target without it, and leave the
+bundled file unchanged, since every future diagram starts from it.
 
 1. **Read the scene.** Parse the full JSON (for wrapped formats, find the scene
    inside the wrapper). Keep unknown top-level data, `appState`, `files` and

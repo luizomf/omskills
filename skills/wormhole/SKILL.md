@@ -1,6 +1,7 @@
 ---
 name: wormhole
-description: Move the current conversation into a fresh interactive agent window and retire the origin Pi after a successful transfer.
+description: Move the current conversation into a fresh interactive agent window and retire the origin Pi after a successful transfer. Use from Pi inside tmux when the user asks to move the conversation to a fresh window.
+compatibility: Requires tmux, with Pi as the origin harness.
 ---
 
 # Wormhole

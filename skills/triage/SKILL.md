@@ -2,7 +2,8 @@
 name: triage
 description:
   Categorize and verify issues or external pull requests, then move them through
-  configured triage states and record the applicable brief or notes.
+  configured triage states and record the applicable brief or notes. Use when
+  asked what needs attention, what's ready, or to triage a specific item.
 ---
 
 # Triage

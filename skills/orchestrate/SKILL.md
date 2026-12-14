@@ -23,9 +23,11 @@ warrants it, findings handed one way.
    (a subagent or another session) with the contract, the exact candidate
    (commit range or working tree) and your check results, not your transcript.
    Editorial and obviously safe changes skip it.
-4. **Resolve the findings yourself.** Check each against the evidence, fix
-   what holds, note why you rejected the rest. Fixes don't go back to the
-   reviewer for approval, and they don't start another review round.
+4. **Resolve the findings yourself.** Check each against the evidence. Fix
+   what holds and is worth its cost: a minor finding can be true and still
+   not pay for the churn. Note why you rejected or deferred the rest. Fixes go
+   straight to delivery, without another review round, because each round
+   finds something new to touch and the change never lands.
 5. **Deliver.** Use the repository's delivery method: push, or open a PR and
    merge it yourself once checks pass. Update the tracker, remove the
    worktrees and branches you created, and report what changed, the findings

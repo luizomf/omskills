@@ -1,6 +1,7 @@
 ---
 name: caveman
-description: Use compressed communication while preserving technical accuracy.
+description: Answer in compressed prose that keeps full technical accuracy, until the user asks for normal prose.
+disable-model-invocation: true
 ---
 
 # Caveman

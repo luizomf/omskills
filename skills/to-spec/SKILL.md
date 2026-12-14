@@ -3,6 +3,8 @@ name: to-spec
 description:
   Synthesize the current conversation and repository context into a spec, then
   publish it to the configured issue tracker without a requirements interview.
+  Use when the conversation has settled what to build and it should become a
+  tracked Spec.
 ---
 
 # To Spec

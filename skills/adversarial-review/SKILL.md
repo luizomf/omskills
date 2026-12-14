@@ -3,7 +3,8 @@ name: adversarial-review
 description:
   Review a commit range or working-tree change adversarially against the
   repository's standards and the change's contract, reporting every supported
-  finding in one pass. Use for the independent review pass of a change.
+  finding in one pass. Use for the independent review pass of a change, or
+  when asked to review a branch, PR or working tree adversarially.
 ---
 
 # Adversarial review
@@ -33,7 +34,9 @@ never the author.
   show the concrete cost and a simpler alternative that keeps the required
   behavior. Fewer lines or taste alone is not a finding.
 - Keep going after the first blocker. Report every supported problem,
-  including minor ones, with no quota or top-N cutoff.
+  including minor ones, with no quota or top-N cutoff. This is the only pass:
+  what you leave out goes unreviewed, while the owner can drop a minor
+  finding in seconds.
 - State each defect and its severity plainly, without padding or softening.
   Evidence sets severity; invented requirements and speculative defects are
   noise, not rigor.
@@ -48,6 +51,6 @@ manufacturing findings.
 ## Handoff
 
 The review is read-only and one pass. Return the findings to the change's
-owner, who verifies each one, fixes what holds and records why the rest were
-rejected. Fixes don't come back for approval; a further review is a separate
-request.
+owner, who verifies each one, fixes what holds and is worth its cost, and
+records why the rest were rejected or deferred. Fixes don't come back for
+approval; a further review is a separate request.

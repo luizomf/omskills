@@ -3,7 +3,8 @@ name: wayfinder
 description:
   Plan work that exceeds one agent session as a shared map of investigation
   tickets, then resolve one ticket per session until the route to the
-  destination is clear.
+  destination is clear. Use when the route to a goal is too foggy or too large
+  for one session, or to work an existing map.
 ---
 
 # Wayfinder

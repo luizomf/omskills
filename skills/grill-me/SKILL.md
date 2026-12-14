@@ -1,13 +1,13 @@
 ---
 name: grill-me
-description: Stress-test any plan, idea, or design through bounded rounds of independent decision Questions.
+description: Stress-test any plan, idea, or design through bounded rounds of independent decision Questions. Use when the user asks to be grilled, or a plan still has open decisions that would change its outcome.
 ---
 
 # Grill Me
 
 Interview the user until every decision that could change the plan's outcome
 or scope is settled. Track the open decisions, their prerequisites and the
-known facts in your head; don't print the tree.
+known facts in your head; the user needs the next Questions, not the tree.
 
 Each round:
 

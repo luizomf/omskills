@@ -1,6 +1,6 @@
 ---
 name: grill-with-docs
-description: Stress-test a repository plan or design through bounded Question rounds while updating domain terms and durable architecture decisions.
+description: Stress-test a repository plan or design through bounded Question rounds while updating domain terms and durable architecture decisions. Use when the settled answers belong in the repository's CONTEXT.md or ADRs.
 ---
 
 # Grill With Docs

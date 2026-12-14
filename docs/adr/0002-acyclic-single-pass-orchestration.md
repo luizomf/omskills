@@ -19,7 +19,7 @@ delivery showed a simpler split worked better.
   of the whole candidate (`adversarial-review`). The reviewer reports every
   supported finding in that pass. Editorial changes can skip it.
 - **One-way handoff.** The owner verifies each finding, fixes what holds and
-  records why the rest were rejected. Corrections don't go back for reviewer
+  is worth its cost, and records why the rest were rejected or deferred. Corrections don't go back for reviewer
   approval or trigger another review; a further review is a separate request.
 - **Light dispatch for several Tickets.** `dispatch-tickets` tracks the queue,
   dependencies, owners and blockers, and checks real delivery evidence (merged

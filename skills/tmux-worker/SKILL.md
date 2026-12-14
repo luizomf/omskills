@@ -2,7 +2,8 @@
 name: tmux-worker
 description:
   Connect the root with an agent in a visible tmux window for multi-turn work
-  across systems or harnesses.
+  across systems or harnesses. Use when another harness, model or machine
+  should work alongside you where the user can watch and type.
 ---
 
 # Tmux Worker

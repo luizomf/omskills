@@ -3,6 +3,7 @@ name: to-tickets
 description:
   Break a plan, spec, or conversation into tracer-bullet tickets with explicit
   blocking and conflict edges, then publish them to the configured tracker.
+  Use when a settled plan or Spec needs splitting into tracked Tickets.
 ---
 
 # To Tickets
@@ -23,8 +24,9 @@ Each ticket:
 - is a `bug` or an `enhancement`.
 
 Put every requirement in the ticket itself; conversations carry no hidden
-requirements. Don't split cohesive work to manufacture parallelism, and don't
-invent serial dependencies.
+requirements. Split only where the work really separates and add only real
+dependencies: an artificial split puts parallel writers in the same code, and
+an invented dependency makes independent work wait.
 
 Two relations drive scheduling:
 

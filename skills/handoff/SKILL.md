@@ -2,7 +2,8 @@
 name: handoff
 description:
   Compact undocumented continuation state from the current conversation for a
-  fresh agent.
+  fresh agent. Use when the work continues in a new session or agent, or the
+  user asks for a handoff.
 ---
 
 # Handoff
