@@ -47,9 +47,10 @@ it took over. Message mechanics (single-line sends, buffers, readiness) follow
    unless the user asked otherwise. If you can't identify the launcher, return
    the handoff path instead of guessing.
 
-5. When the new agent shows its input editor (a project-trust prompt is the
-   user's to answer), tell it to read and follow the bootstrap prompt, then
-   switch the session to the new window.
+5. When the new agent shows its input editor (answer a project-trust prompt
+   only if the user's instructions already grant that; otherwise it's theirs),
+   tell it to read and follow the bootstrap prompt, then switch the session to
+   the new window.
 
 The origin keeps running until the callback arrives and exits only through
 that `/quit`.

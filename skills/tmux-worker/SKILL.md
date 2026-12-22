@@ -32,9 +32,9 @@ the launcher's normal skill discovery and profile (for Pi, its configured
 profile). Use the interactive mode, not a print mode: the session stays
 visible.
 
-Wait for the normal input editor. A project-trust prompt is the user's call
-about running agents in that directory: leave it to them and send nothing
-until it's answered.
+Wait for the normal input editor. A project-trust prompt asks whether agents
+may run in that directory: answer it when the user's instructions already
+grant that, otherwise leave it to them and send nothing until it's answered.
 
 ## 3. Send messages
 
