@@ -59,6 +59,9 @@ directly.
    wants changed, or run the PR's tests. Result: confirmed (with the path and
    output), failed (with the step that contradicted the claim), or
    insufficient detail (with what's missing).
+   An outsider's code (a PR's branch, a script or repro in an issue) runs only
+   in a throwaway VM or [Sannux](https://github.com/luizomf/sannux) container,
+   install and build steps included, never on the user's machine.
 3. **Flesh out** a request whose open questions would change scope or
    behavior with [grill-with-docs](../grill-with-docs/SKILL.md), limited to
    this item.
